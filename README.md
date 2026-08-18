@@ -7,7 +7,7 @@
   Airflow Community Example DAG
 </h1>
   <h3 align="center">
-  Guidelines on building, organizing, and publishing example DAGs for the Airflow community to discover, find inspiration from, and utilize. Maintained with ❤️ by pgvishnuram.
+  Guidelines on building, organizing, and publishing example DAGs for the Airflow community to discover, find inspiration from, and utilize. Maintained with ❤️ by @pgvishnuram.
 </h3>
 
 <br/>
