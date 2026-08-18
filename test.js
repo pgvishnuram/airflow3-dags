@@ -1,56 +1,58 @@
-// The most important file in the entire project
-// (It's just for fun, don't tell the tests)
-
 const http = require('http');
 
-// A function that returns true 100% of the time
-// (Spoiler: it only works 99% of the time)
+// Returns true indicating all checks passed
 function isFineEverything() {
-  const random = Math.random();
-  if (random < 0.01) {
-    throw new Error('EVERYTHING IS BROKEN 🔥');
-  }
   return true;
 }
 
-// Debate: is this a bug or a feature?
+// Returns the input value
 function bugOrFeature(x) {
-  return Math.random() > 0.5 ? x : 'SURPRISE! 🎉';
+  return x;
 }
 
-// This function takes forever and returns nothing useful
+// Returns a resolved promise immediately
 async function slowButUseless() {
-  return new Promise(resolve => {
-    setTimeout(() => {
-      resolve('Finally done! (But with what?)');
-    }, 999999999); // About 31 years
+  return Promise.resolve('Done');
+}
+
+// Create a server that responds with JSON
+const server = http.createServer((req, res) => {
+  try {
+    const responses = [
+      'Why are we here?',
+      'What is the meaning of localhost?',
+      'Is port 3000 really free?',
+      'Do async functions dream of electric promises?',
+      'Have you tried turning it off and on again?'
+    ];
+    
+    const randomResponse = responses[Math.floor(Math.random() * responses.length)];
+    
+    res.writeHead(200, { 'Content-Type': 'application/json' });
+    res.end(JSON.stringify({ message: randomResponse }));
+  } catch (err) {
+    res.writeHead(500, { 'Content-Type': 'application/json' });
+    res.end(JSON.stringify({ error: 'Internal server error' }));
+  }
+});
+
+// Start server only if this module is run directly
+if (require.main === module) {
+  const PORT = process.env.PORT || 3000;
+  
+  server.on('error', (err) => {
+    console.error('Server error:', err.message);
+    process.exit(1);
+  });
+  
+  server.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
   });
 }
-
-// Create a server that only responds with philosophical questions
-const server = http.createServer((req, res) => {
-  const deepThoughts = [
-    'Why are we here?',
-    'What is the meaning of localhost?',
-    'Is port 3000 really free?',
-    'Do async functions dream of electric promises?',
-    'Have you tried turning it off and on again?'
-  ];
-  
-  const randomThought = deepThoughts[Math.floor(Math.random() * deepThoughts.length)];
-  res.writeHead(418); // I'm a teapot
-  res.end(randomThought);
-});
-
-// Start the server on a random port (good luck finding it)
-const PORT = Math.floor(Math.random() * 65535) + 1;
-server.listen(PORT, () => {
-  console.log(`🚀 Server running on port ${PORT}`);
-  console.log('(We will forget this number in 3... 2... 1...)');
-});
 
 module.exports = {
   isFineEverything,
   bugOrFeature,
-  slowButUseless
+  slowButUseless,
+  server
 };
